@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приглашение на День Рождения</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C1272D;
+    --gold: #D4A843;
+    --gold-light: #F2D278;
+    --black: #0A0A0A;
+    --ink: #1a0a00;
+    --cream: #FBF5E6;
+    --paper: #F5EDD8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    padding: 20px;
+  }
+
+  .lantern {
+    position: fixed;
+    top: -20px;
+    width: 28px;
+    animation: swing 4s ease-in-out infinite;
+    transform-origin: top center;
+    z-index: 10;
+  }
+  .lantern:nth-child(1) { left: 8%; animation-delay: 0s; }
+  .lantern:nth-child(2) { left: 20%; animation-delay: 0.8s; }
+  .lantern:nth-child(3) { right: 20%; animation-delay: 1.2s; }
+  .lantern:nth-child(4) { right: 8%; animation-delay: 0.4s; }
+
+  @keyframes swing {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+
+  .lantern-body {
+    width: 22px; height: 34px;
+    background: radial-gradient(ellipse at 40% 40%, #ff6b1a, var(--red));
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    box-shadow: 0 0 18px 6px rgba(193,39,45,0.7), 0 0 40px 12px rgba(193,39,45,0.3);
+    position: relative;
+    margin: 0 auto;
+  }
+  .lantern-top { width: 26px; height: 6px; background: var(--gold); border-radius: 3px; margin: 0 auto -2px; }
+  .lantern-bottom { width: 18px; height: 4px; background: var(--gold); border-radius: 2px; margin: -2px auto 0; }
+  .lantern-string { width: 1px; height: 24px; background: var(--gold); margin: 0 auto; }
+  .tassel { width: 8px; height: 14px; background: linear-gradient(180deg, var(--gold), transparent); margin: 0 auto; border-radius: 0 0 4px 4px; }
+  .lantern-shine {
+    position: absolute; top: 6px; left: 5px;
+    width: 6px; height: 12px;
+    background: rgba(255,255,200,0.35);
+    border-radius: 50%;
+    transform: rotate(-20deg);
+  }
+
+  .envelope {
+    background: var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(180,160,120,0.12) 30px),
+      url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 5 L45 20 L60 15 L50 27 L65 32 L50 37 L55 52 L40 43 L25 52 L30 37 L15 32 L30 27 L20 15 L35 20 Z' fill='rgba(180,140,60,0.04)'/%3E%3C/svg%3E");
+    max-width: 520px;
+    width: 100%;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(180,150,60,0.4),
+      0 0 0 6px rgba(180,150,60,0.08),
+      0 25px 80px rgba(0,0,0,0.8),
+      0 0 120px rgba(193,39,45,0.15);
+    animation: fadeUp 1s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .border-outer {
+    position: absolute; inset: 8px;
+    border: 1px solid rgba(180,150,60,0.35);
+    pointer-events: none; z-index: 2;
+    border-radius: 1px;
+  }
+  .border-inner {
+    position: absolute; inset: 12px;
+    border: 1px solid rgba(180,150,60,0.18);
+    pointer-events: none; z-index: 2;
+    border-radius: 1px;
+  }
+
+  /* Corner ornaments */
+  .corner {
+    position: absolute;
+    width: 28px; height: 28px;
+    z-index: 3;
+  }
+  .corner svg { width: 100%; height: 100%; }
+  .corner-tl { top: 14px; left: 14px; }
+  .corner-tr { top: 14px; right: 14px; transform: scaleX(-1); }
+  .corner-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+  .corner-br { bottom: 14px; right: 14px; transform: scale(-1); }
+
+  .red-band {
+    background: var(--red);
+    padding: 22px 40px 18px;
+    text-align: center;
+    position: relative;
+  }
+  .red-band::before, .red-band::after {
+    content: '';
+    position: absolute; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+  .red-band::before { top: 0; }
+  .red-band::after { bottom: 0; }
+
+  .chinese-chars {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2.4em;
+    color: var(--gold-light);
+    letter-spacing: 0.15em;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4), 0 0 20px rgba(212,168,67,0.5);
+    line-height: 1;
+  }
+  .chinese-sub {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.85em;
+    color: rgba(242,210,120,0.7);
+    letter-spacing: 0.2em;
+    margin-top: 4px;
+  }
+
+  .body {
+    padding: 32px 44px 28px;
+    text-align: center;
+    position: relative;
+  }
+
+  .invite-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62em;
+    letter-spacing: 0.35em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.85;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.9em;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 14px 0;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(180,150,60,0.4), transparent);
+  }
+  .divider-gem {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 6px rgba(212,168,67,0.5);
+  }
+
+  .text {
+    font-size: 1.08em;
+    color: #3a2010;
+    line-height: 1.75;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .details-box {
+    background: rgba(193,39,45,0.06);
+    border: 1px solid rgba(180,150,60,0.25);
+    border-radius: 1px;
+    padding: 18px 24px;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .detail-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .detail-icon {
+    font-size: 1.2em;
+    min-width: 24px;
+    text-align: center;
+    opacity: 0.8;
+  }
+
+  .detail-content {}
+  .detail-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55em;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    text-transform: uppercase;
+    display: block;
+  }
+  .detail-value {
+    font-size: 1em;
+    color: var(--ink);
+    font-weight: 600;
+    font-style: normal;
+  }
+  .detail-value a {
+    color: var(--red);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(193,39,45,0.4);
+  }
+  .detail-value a:hover { border-bottom-color: var(--red); }
+
+  .duck-box {
+    background: linear-gradient(135deg, rgba(193,39,45,0.1), rgba(212,168,67,0.1));
+    border: 1px solid var(--gold);
+    border-radius: 1px;
+    padding: 16px 20px;
+    margin: 18px 0 0;
+  }
+
+  .duck-question {
+    font-size: 1.05em;
+    color: var(--ink);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .duck-emoji { font-size: 1.3em; }
+
+  .rsvp-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7em;
+    letter-spacing: 0.2em;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    border-radius: 1px;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-yes {
+    background: var(--red);
+    color: var(--gold-light);
+    box-shadow: 0 4px 16px rgba(193,39,45,0.4);
+  }
+  .btn-yes:hover {
+    background: #a01e23;
+    box-shadow: 0 6px 20px rgba(193,39,45,0.6);
+    transform: translateY(-1px);
+  }
+  .btn-no {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid rgba(180,150,60,0.4);
+  }
+  .btn-no:hover {
+    background: rgba(180,150,60,0.08);
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  .response-msg {
+    display: none;
+    font-size: 1em;
+    font-style: italic;
+    color: var(--red);
+    margin-top: 12px;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .response-msg.show { display: block; }
+
+  .footer {
+    background: rgba(180,150,60,0.08);
+    border-top: 1px solid rgba(180,150,60,0.2);
+    padding: 14px 44px;
+    text-align: center;
+  }
+  .footer-text {
+    font-family: 'Cinzel', serif;
+    font-size: 0.58em;
+    letter-spacing: 0.25em;
+    color: rgba(100,60,20,0.6);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 480px) {
+    .body { padding: 24px 28px 20px; }
+    h1 { font-size: 1.5em; }
+    .chinese-chars { font-size: 1.9em; }
+    .rsvp-buttons { flex-direction: column; align-items: center; }
+    .btn { width: 100%; max-width: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Lanterns -->
+<div class="lantern">
+  <div class="lantern-string"></div>
+  <div class="lantern-top"></div>
+  <div class="lantern-body"><div class="lantern-shine"></div></div>
+  <div class="lantern-bottom"></div>
+  <div class="tassel"></div>
+</div>
+<div class="lantern">
+  <div class="lantern-string"></div>
+  <div class="lantern-top"></div>
+  <div class="lantern-body"><div class="lantern-shine"></div></div>
+  <div class="lantern-bottom"></div>
+  <div class="tassel"></div>
+</div>
+<div class="lantern">
+  <div class="lantern-string"></div>
+  <div class="lantern-top"></div>
+  <div class="lantern-body"><div class="lantern-shine"></div></div>
+  <div class="lantern-bottom"></div>
+  <div class="tassel"></div>
+</div>
+<div class="lantern">
+  <div class="lantern-string"></div>
+  <div class="lantern-top"></div>
+  <div class="lantern-body"><div class="lantern-shine"></div></div>
+  <div class="lantern-bottom"></div>
+  <div class="tassel"></div>
+</div>
+
+<div class="envelope">
+  <div class="border-outer"></div>
+  <div class="border-inner"></div>
+
+  <!-- Corner ornaments -->
+  <div class="corner corner-tl">
+    <svg viewBox="0 0 28 28"><path d="M2 2 L14 2 Q2 2 2 14" fill="none" stroke="#D4A843" stroke-width="1.5"/><circle cx="6" cy="6" r="1.5" fill="#D4A843"/></svg>
+  </div>
+  <div class="corner corner-tr">
+    <svg viewBox="0 0 28 28"><path d="M2 2 L14 2 Q2 2 2 14" fill="none" stroke="#D4A843" stroke-width="1.5"/><circle cx="6" cy="6" r="1.5" fill="#D4A843"/></svg>
+  </div>
+  <div class="corner corner-bl">
+    <svg viewBox="0 0 28 28"><path d="M2 2 L14 2 Q2 2 2 14" fill="none" stroke="#D4A843" stroke-width="1.5"/><circle cx="6" cy="6" r="1.5" fill="#D4A843"/></svg>
+  </div>
+  <div class="corner corner-br">
+    <svg viewBox="0 0 28 28"><path d="M2 2 L14 2 Q2 2 2 14" fill="none" stroke="#D4A843" stroke-width="1.5"/><circle cx="6" cy="6" r="1.5" fill="#D4A843"/></svg>
+  </div>
+
+  <div class="red-band">
+    <div class="chinese-chars">生日快乐</div>
+    <div class="chinese-sub">С Днём Рождения</div>
+  </div>
+
+  <div class="body">
+    <div class="invite-label">Приглашение</div>
+    <h1>День Рождения</h1>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-gem"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="text">
+      Дорогой друг, рад пригласить тебя разделить со мной этот особенный вечер.<br>
+      Ждём тебя в изысканной обстановке за лучшей уткой Алматы.
+    </p>
+
+    <div class="details-box">
+      <div class="detail-row">
+        <div class="detail-icon">📅</div>
+        <div class="detail-content">
+          <span class="detail-label">Дата</span>
+          <span class="detail-value">16 мая 2026 года</span>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon">🕔</div>
+        <div class="detail-content">
+          <span class="detail-label">Время начала</span>
+          <span class="detail-value">17:00</span>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon">📍</div>
+        <div class="detail-content">
+          <span class="detail-label">Место</span>
+          <span class="detail-value">
+            <a href="https://2gis.kz/almaty/geo/70000001030635757/76.929024,43.225892" target="_blank">
+              J.Z. Peking Duck, Алматы
+            </a>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="duck-box">
+      <p class="duck-question">
+        <span class="duck-emoji">🦆</span>&nbsp;
+        Скажи, будешь ли ты есть <strong>Утку по-Пекински</strong>?<br>
+        <small style="opacity:0.7; font-size:0.9em;">Это поможет нам заранее сделать заказ.</small>
+      </p>
+      <div class="rsvp-buttons">
+        <button class="btn btn-yes" onclick="respond(true)">Да, буду!</button>
+        <button class="btn btn-no" onclick="respond(false)">Без утки</button>
+      </div>
+      <p class="response-msg" id="responseMsg"></p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">Ответь как можно скорее &nbsp;·&nbsp; Будем рады тебя видеть</div>
+  </div>
+</div>
+
+<script>
+  function respond(wantsDuck) {
+    const msg = document.getElementById('responseMsg');
+    if (wantsDuck) {
+      msg.textContent = '🦆 Открываю Telegram...';
+      window.open('https://t.me/tamirlan_Me?text=Буду%20на%20ДР!%20Утку%20по-Пекински%20буду%20есть%20🦆', '_blank');
+    } else {
+      msg.textContent = '✨ Открываю Telegram...';
+      window.open('https://t.me/tamirlan_Me?text=Буду%20на%20ДР!%20Утку%20по-Пекински%20не%20буду%20есть', '_blank');
+    }
+    msg.classList.add('show');
+    document.querySelectorAll('.btn').forEach(b => b.disabled = true);
+  }
+</script>
+
+</body>
+</html>
